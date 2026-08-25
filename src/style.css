@@ -1,0 +1,259 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d18;
+  color: #f8fafc;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: #0d1424;
+  border-right: 1px solid #1d2b44;
+  padding: 25px 15px;
+}
+
+.sidebar h1 {
+  color: #3b82f6;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 4px;
+  margin-bottom: 35px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+nav button {
+  background: transparent;
+  border: 0;
+  color: #94a3b8;
+  padding: 13px 15px;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+  background: #172554;
+  color: #60a5fa;
+}
+
+/* MAIN */
+
+main {
+  flex: 1;
+  padding: 25px;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+header h2 {
+  font-size: 26px;
+}
+
+header p {
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f59e0b;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status span {
+  width: 9px;
+  height: 9px;
+  background: #f59e0b;
+  border-radius: 50%;
+}
+
+/* MARKET BAR */
+
+.market-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+select,
+.price,
+.digit {
+  background: #101a2d;
+  border: 1px solid #1e3354;
+  border-radius: 10px;
+  padding: 15px;
+  color: white;
+}
+
+select {
+  outline: none;
+  cursor: pointer;
+}
+
+small {
+  display: block;
+  color: #64748b;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.price strong,
+.digit strong {
+  font-size: 20px;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: #0f1728;
+  border: 1px solid #1b2b46;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 150px;
+}
+
+.card h3 {
+  color: #dbeafe;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.large {
+  grid-column: span 2;
+  min-height: 330px;
+}
+
+.chart {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #263c60;
+  border-radius: 8px;
+  color: #64748b;
+}
+
+.prediction {
+  width: 75px;
+  height: 75px;
+  margin: 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #172554;
+  border: 1px solid #2563eb;
+  border-radius: 50%;
+  color: #60a5fa;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.card p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.card > p {
+  text-align: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stats div {
+  background: #111e33;
+  border-radius: 8px;
+  padding: 15px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.stats b {
+  display: block;
+  color: #60a5fa;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.muted {
+  color: #64748b !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .market-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .large {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+
+  main {
+    padding: 15px;
+  }
+}
